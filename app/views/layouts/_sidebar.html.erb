@@ -1,4 +1,4 @@
-<nav class="w-16 h-full border-r-2 bg-tertiary border-primary flex flex-col items-center py-4">
+<nav class="w-16 h-full border-r-2 bg-tertiary border-primary flex flex-col items-center py-4" data-controller="sidebar">
   <%= link_to root_path, class: "rounded-full bg-primary hover:bg-primary px-2 py-1 hover:cursor-pointer" do%>
     <i class="ri-chat-3-line text-3xl text-accent"></i>
   <%end %>
@@ -8,9 +8,10 @@
     <button class="rounded-full bg-secondary hover:bg-primary px-2 py-1 hover:cursor-pointer" type="button">
       <i class="ri-settings-3-line text-3xl text-accent"></i>
     </button>
-    <button class="rounded-full bg-secondary hover:bg-primary px-2 py-1 hover:cursor-pointer" type="button">
+    <div class="relative rounded-full bg-secondary hover:bg-primary px-2 py-1 hover:cursor-pointer" type="button" data-action="mouseenter->sidebar#showProfileDetails mouseleave->sidebar#hideProfileDetails">
       <i class="ri-account-circle-line text-3xl text-accent"></i>
-    </button>
+      <%= render "layouts/sidebar/user_profile" %>
+    </div>
   </div>
   
 </nav>
