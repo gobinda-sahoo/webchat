@@ -1,0 +1,6 @@
+<div class="absolute bg-white p-4 rounded-lg flex flex-col -top-6 -right-23 hidden" id="profile-details">
+  <div class="border-b text-center">
+    <%= Current.user.name || "No name" %> 
+  </div>
+  <%= link_to "Sign out", session_path, class: "text-red-500", data: { turbo_method: :delete }%>
+</div>
