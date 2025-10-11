@@ -24,7 +24,7 @@
   </head>
 
   <body>
-    <main class="h-screen w-full flex">
+    <main class="h-screen w-full flex shrink-0">
       <%= render "layouts/sidebar" if Current.user.present?%>
       <%= yield %>
     </main>
